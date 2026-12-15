@@ -86,14 +86,18 @@ export async function getCard(id: string): Promise<Card | undefined> {
 
 export type NewCard = Pick<Card, 'deckId' | 'front' | 'back' | 'phonetic' | 'example' | 'photo'>;
 
+let lastCreatedAt = 0;
+
 /** Nowa fiszka trafia do pierwszego pudełka i od razu czeka na naukę. */
 export async function addCard(data: NewCard): Promise<Card> {
+  // Fiszki dodane w tej samej milisekundzie muszą mieć różny czas, inaczej tracą kolejność.
+  lastCreatedAt = Math.max(Date.now(), lastCreatedAt + 1);
   const card: Card = {
     ...data,
     id: crypto.randomUUID(),
     box: 1,
     dueDate: today(),
-    createdAt: Date.now(),
+    createdAt: lastCreatedAt,
   };
   await (await db()).add('cards', card);
   return card;

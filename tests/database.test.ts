@@ -28,3 +28,10 @@ it('usunięcie talii usuwa jej fiszki i historię, a innych nie rusza', async ()
   expect(await db.getReviews()).toEqual([]);
   expect(await db.getCards(second.id)).toHaveLength(1);
 });
+
+it('zachowuje kolejność fiszek dodanych jedna po drugiej', async () => {
+  const deck = await db.addDeck('Kolejność', '');
+  const words = Array.from({ length: 20 }, (_, i) => `słowo ${i}`);
+  for (const front of words) await db.addCard({ ...data, front, deckId: deck.id });
+  expect((await db.getCards(deck.id)).map((card) => card.front)).toEqual(words);
+});
