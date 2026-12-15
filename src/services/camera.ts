@@ -9,7 +9,8 @@ export async function getPhoto(from: 'camera' | 'gallery'): Promise<string | nul
   // O zgodę pytamy tylko przy aparacie: systemowy wybór z galerii jej nie wymaga.
   if (from === 'camera' && Capacitor.isNativePlatform()) {
     const status = await Camera.requestPermissions({ permissions: ['camera'] });
-    if (status.camera === 'denied') throw new PermissionDeniedError();
+    // Po pierwszej odmowie Android zwraca „prompt-with-rationale”, a nie „denied”.
+    if (status.camera !== 'granted') throw new PermissionDeniedError();
   }
   try {
     const photo = await Camera.getPhoto({

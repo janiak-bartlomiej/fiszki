@@ -1,3 +1,4 @@
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
 import type { Settings, ThemeMode } from '../types';
 
@@ -27,6 +28,9 @@ export function applyTheme(theme: ThemeMode): void {
   currentTheme = theme;
   const dark = theme === 'dark' || (theme === 'system' && systemDark.matches);
   document.documentElement.classList.toggle('ion-palette-dark', dark);
+  // Ikony paska statusu muszą być widoczne także wtedy, gdy motyw aplikacji różni się od systemowego.
+  if (Capacitor.isNativePlatform())
+    void SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
 }
 
 // W trybie „jak w systemie” reagujemy na zmianę motywu w trakcie działania.

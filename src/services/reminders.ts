@@ -22,6 +22,9 @@ export async function scheduleReminder(time: string): Promise<ReminderResult> {
         title: 'Czas na fiszki',
         body: 'Kilka minut powtórek wystarczy, żeby nie zapomnieć słówek.',
         schedule: { on: { hour, minute }, allowWhileIdle: true },
+        // Kilka minut różnicy nie szkodzi, a dokładny alarm wymagałby
+        // od użytkownika dodatkowej zgody w ustawieniach systemu.
+        isExactNotification: false,
       },
     ],
   });
