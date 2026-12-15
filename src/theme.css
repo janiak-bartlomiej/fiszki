@@ -1,0 +1,145 @@
+/* Motyw nawiązuje do papierowych fiszek: biała kartka, niebieskie linie, czerwony margines. */
+:root {
+  --ion-color-primary: #2456a6;
+  --ion-color-primary-rgb: 36, 86, 166;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #204c92;
+  --ion-color-primary-tint: #3a67af;
+  --ion-color-success: #23744b;
+  --ion-color-success-rgb: 35, 116, 75;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #1f6642;
+  --ion-color-success-tint: #39825d;
+  --ion-color-danger: #b9322b;
+  --ion-color-danger-rgb: 185, 50, 43;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #a32c26;
+  --ion-color-danger-tint: #c04740;
+
+  --ion-background-color: #e9eef5;
+  --ion-background-color-rgb: 233, 238, 245;
+  --ion-text-color: #1b2740;
+  --ion-text-color-rgb: 27, 39, 64;
+  --ion-toolbar-background: #e9eef5;
+  --ion-tab-bar-background: #ffffff;
+  --ion-tab-bar-color: #56637d;
+
+  --paper: #ffffff;
+  --line: #c3d1e6;
+  --margin-red: #d6453d;
+  --muted: #56637d;
+
+  /* Obszary pod paskiem statusu i nawigacji (Android rysuje aplikację od krawędzi do krawędzi). */
+  --ion-safe-area-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --ion-safe-area-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+
+:root.ion-palette-dark {
+  color-scheme: dark;
+  --ion-color-primary: #8db4f2;
+  --ion-color-primary-rgb: 141, 180, 242;
+  --ion-color-primary-contrast: #0f1726;
+  --ion-color-primary-contrast-rgb: 15, 23, 38;
+  --ion-color-primary-shade: #7c9ed5;
+  --ion-color-primary-tint: #98bcf3;
+  --ion-color-success: #79cfa1;
+  --ion-color-success-rgb: 121, 207, 161;
+  --ion-color-success-contrast: #0f1726;
+  --ion-color-success-contrast-rgb: 15, 23, 38;
+  --ion-color-danger: #ff968f;
+  --ion-color-danger-rgb: 255, 150, 143;
+  --ion-color-danger-contrast: #0f1726;
+  --ion-color-danger-contrast-rgb: 15, 23, 38;
+  --ion-background-color: #111a2b;
+  --ion-background-color-rgb: 17, 26, 43;
+  --ion-text-color: #e8edf6;
+  --ion-text-color-rgb: 232, 237, 246;
+  --ion-toolbar-background: #111a2b;
+  --ion-tab-bar-background: #1c273b;
+  --ion-tab-bar-color: #a7b4cb;
+  --paper: #1c273b;
+  --line: #3b4b68;
+  --margin-red: #e0716a;
+  --muted: #a7b4cb;
+}
+
+ion-header { box-shadow: none; }
+ion-title { font-weight: 700; }
+ion-button { text-transform: none; letter-spacing: 0; font-weight: 600; min-height: 44px; }
+ion-segment-button, ion-tab-button { text-transform: none; letter-spacing: 0; }
+ion-searchbar { padding: 0; --background: var(--paper); --box-shadow: none; margin: 12px 0 4px; }
+ion-input, ion-textarea { --background: var(--paper); }
+
+.page { max-width: 600px; margin: 0 auto; padding: 8px 16px 32px; }
+.page h2 { font-size: 1rem; font-weight: 700; margin: 0 0 8px; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.lead { margin: 4px 0 16px; }
+.field-error { color: var(--ion-color-danger); font-size: 0.9rem; margin: 8px 0 0; }
+
+.status { text-align: center; padding: 18vh 12px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.page .status h2 { font-size: 1.25rem; margin: 0; }
+.status p { color: var(--muted); margin: 4px 0 16px; max-width: 34ch; }
+
+.button-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.button-row ion-button { margin: 0; }
+.button-row.fill ion-button { flex: 1 1 140px; }
+
+/* Listy */
+.deck-list, .card-list, .week-chart, .box-chart { list-style: none; margin: 0; padding: 0; }
+.deck-list { display: grid; gap: 12px; }
+button.deck-card, .card-list button, button.flashcard { font: inherit; color: inherit; text-align: left; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ion-color-primary); outline-offset: 2px; }
+
+.deck-card { width: 100%; display: flex; flex-direction: column; gap: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 0 16px 14px; }
+.deck-name { font-size: 1.15rem; font-weight: 700; padding: 12px 0 8px; margin: 0 -16px 6px; padding-inline: 16px; border-bottom: 2px solid var(--margin-red); overflow-wrap: anywhere; }
+.deck-meta { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.deck-meta strong { color: var(--ion-color-primary); }
+
+.card-list { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.card-list li + li { border-top: 1px solid var(--line); }
+.card-list button { width: 100%; min-height: 60px; display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: none; border: 0; }
+.card-list img { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; }
+.card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.card-front { font-weight: 600; }
+.box-tag { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Formularze */
+.form { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; }
+.photo-field img { display: block; max-width: 100%; max-height: 220px; border-radius: 6px; margin-bottom: 8px; }
+
+/* Nauka */
+.study { display: flex; flex-direction: column; gap: 12px; }
+.study .muted { margin: 0; }
+.flashcard { width: 100%; min-height: 340px; padding: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); box-shadow: 0 2px 10px rgba(20, 40, 80, 0.1); }
+.flashcard:disabled { cursor: default; }
+.flashcard-head { width: 100%; padding: 28px 20px 16px; border-bottom: 2px solid var(--margin-red); display: flex; flex-direction: column; gap: 4px; }
+.flashcard-front { font-size: 1.8rem; line-height: 1.2; font-weight: 700; overflow-wrap: anywhere; }
+.flashcard-phonetic, .flashcard-hint { color: var(--muted); }
+.flashcard-body { width: 100%; flex: 1; padding: 0 20px 16px; display: flex; flex-direction: column; line-height: 36px; background: repeating-linear-gradient(transparent 0 35px, var(--line) 35px 36px); border-radius: 0 0 8px 8px; }
+.flashcard-back { font-size: 1.3rem; font-weight: 600; overflow-wrap: anywhere; }
+.flashcard-body img { max-width: 100%; max-height: 200px; object-fit: contain; align-self: flex-start; margin: 8px 0; border-radius: 4px; }
+
+/* Postępy */
+.figures { display: grid; grid-template-columns: repeat(3, 1fr); margin: 4px 0 16px; }
+.figures div { display: flex; flex-direction: column; }
+.figures dt { font-size: 0.85rem; color: var(--muted); }
+.figures dd { margin: 0; font-size: 1.8rem; font-weight: 700; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+.panel .muted { margin: 0 0 12px; }
+.panel ion-toggle { width: 100%; margin-bottom: 12px; }
+.week-chart { display: flex; gap: 8px; }
+.week-chart li { flex: 1; text-align: center; font-size: 0.8rem; }
+.week-bar { height: 110px; display: flex; flex-direction: column; justify-content: flex-end; border-bottom: 1px solid var(--line); }
+.week-value { display: block; min-height: 1.4em; font-weight: 600; }
+.week-day { color: var(--muted); }
+.bar-known, .dot-known { background: var(--ion-color-primary); }
+.bar-unknown, .dot-unknown { background: var(--margin-red); }
+.legend { font-size: 0.85rem; margin: 10px 0 0; }
+.dot-known, .dot-unknown { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.dot-unknown { margin-left: 12px; }
+.box-chart li { display: grid; grid-template-columns: 84px 1fr 28px; align-items: center; gap: 10px; padding: 5px 0; font-size: 0.9rem; }
+.box-chart li > :last-child { text-align: right; }
+.box-track span { display: block; height: 12px; background: var(--ion-color-primary); border-radius: 0 3px 3px 0; }
