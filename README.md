@@ -96,6 +96,13 @@ tests/          testy logiki i bazy danych
 android/        projekt natywny utworzony przez Capacitor
 ```
 
+## Testy na emulatorze
+
+Aplikację z pliku APK uruchomiłem na emulatorze Pixel 8 (Android 17) w Android Studio.
+
+| Nauka | Aparat | Powiadomienie |
+| ![Nauka](docs/emulator-nauka.png) | ![Aparat](docs/emulator-aparat.png) | ![Powiadomienie](docs/emulator-powiadomienie.png) |
+
 ## Napotkane problemy
 
 - **Odświeżanie listy po powrocie z formularza.** Ionic nie usuwa poprzedniego ekranu, więc `useEffect` nie uruchamia się drugi raz. Dane wczytuje hook `useLoad`, oparty na zdarzeniu `useIonViewWillEnter`.
